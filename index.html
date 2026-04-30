@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inducolparts PMC SAS — Industrial parts manufacturer | Colombia</title>
+<meta name="description" content="Inducolparts PMC SAS — Fabricante colombiano de piezas industriales para mercados internacionales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10;
+    --bg-2:#11151a;
+    --surface:#161b22;
+    --line:#222a33;
+    --ink:#e8edf2;
+    --ink-mute:#9aa6b2;
+    --ink-dim:#6b7480;
+    --accent:#ff6a00;
+    --accent-2:#ffb347;
+    --steel:#3a4554;
+    --ok:#5ee2a0;
+    --max:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* TOP BAR */
+  .topbar{background:#06080a;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-mute)}
+  .topbar .row{display:flex;justify-content:space-between;align-items:center;height:38px;gap:18px;flex-wrap:wrap}
+  .topbar a{color:var(--ink-mute);transition:color .2s}
+  .topbar a:hover{color:var(--accent-2)}
+  .top-meta{display:flex;gap:18px;align-items:center}
+  .top-meta span{display:inline-flex;gap:6px;align-items:center}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(11,13,16,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+  .logo{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .logo-mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#cc4a00);display:grid;place-items:center;color:#0b0d10;font-weight:800;font-family:'Space Grotesk';font-size:17px;box-shadow:0 8px 24px -10px var(--accent)}
+  .logo-mark::after{content:"";position:absolute}
+  .logo small{display:block;font-size:10px;color:var(--ink-dim);font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-family:'Inter'}
+  nav.menu{display:flex;gap:30px}
+  nav.menu a{font-size:14px;font-weight:500;color:var(--ink);transition:color .2s;position:relative;padding:6px 0}
+  nav.menu a:hover{color:var(--accent-2)}
+  nav.menu a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent)}
+  .nav-actions{display:flex;align-items:center;gap:14px}
+  .lang-switch{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;font-weight:600}
+  .lang-switch button{background:transparent;color:var(--ink-mute);border:0;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:12px;letter-spacing:.04em}
+  .lang-switch button.on{background:var(--accent);color:#0b0d10}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;border:0;transition:transform .15s,background .2s,box-shadow .2s;font-family:inherit}
+  .btn-primary{background:var(--accent);color:#0b0d10;box-shadow:0 12px 30px -12px rgba(255,106,0,.55)}
+  .btn-primary:hover{transform:translateY(-1px);background:#ff7d1f}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-mute)}
+  .arrow{transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:60px 0 90px;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(900px 400px at 80% -10%,rgba(255,106,0,.18),transparent 60%),
+    radial-gradient(700px 500px at 10% 20%,rgba(58,69,84,.35),transparent 70%);
+    pointer-events:none}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;background:rgba(255,106,0,.08);border:1px solid rgba(255,106,0,.3);border-radius:999px;color:var(--accent-2);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px}
+  .hero h1{font-family:'Space Grotesk';font-size:clamp(44px,5.4vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.03em;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--accent);position:relative;display:inline-block}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;background:var(--accent);opacity:.18;z-index:-1}
+  .hero p.lede{font-size:19px;line-height:1.55;color:var(--ink-mute);max-width:560px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+  .hero-meta{display:flex;gap:36px;flex-wrap:wrap;padding-top:30px;border-top:1px solid var(--line)}
+  .hero-meta div b{display:block;font-family:'Space Grotesk';font-size:30px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1}
+  .hero-meta div span{font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;display:block}
+
+  /* HERO VISUAL */
+  .hero-visual{position:relative;aspect-ratio:1/1.1;border-radius:24px;background:
+    linear-gradient(150deg,#1a2230 0%,#0d1218 100%);
+    border:1px solid var(--line);overflow:hidden}
+  .hero-visual::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(400px 300px at 70% 30%,rgba(255,106,0,.22),transparent 60%),
+    repeating-linear-gradient(45deg,transparent 0 18px,rgba(255,255,255,.012) 18px 19px);
+  }
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.85}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,13,16,.75) 100%)}
+  .badge-card{position:absolute;left:24px;bottom:24px;right:24px;background:rgba(11,13,16,.78);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .badge-card .lbl{font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.12em}
+  .badge-card .val{font-family:'Space Grotesk';font-size:18px;font-weight:600;margin-top:2px}
+  .badge-card .ico{width:42px;height:42px;border-radius:50%;background:rgba(255,106,0,.15);display:grid;place-items:center;color:var(--accent)}
+  .floating-quote{position:absolute;top:24px;right:24px;background:rgba(255,106,0,.95);color:#0b0d10;padding:10px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px;box-shadow:0 18px 40px -16px rgba(255,106,0,.6)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#0b0d10;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* MARQUEE */
+  .marquee{padding:30px 0;background:var(--bg-2);border-bottom:1px solid var(--line);overflow:hidden}
+  .marquee-row{display:flex;gap:60px;align-items:center;color:var(--ink-dim);font-family:'Space Grotesk';font-weight:500;font-size:14px;letter-spacing:.18em;text-transform:uppercase;animation:scroll 32s linear infinite;white-space:nowrap}
+  .marquee-row span{display:flex;align-items:center;gap:18px}
+  .marquee-row svg{flex-shrink:0;color:var(--accent)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+  .sec-eyebrow{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .sec-eyebrow::before{content:"";width:24px;height:1.5px;background:var(--accent)}
+  h2{font-family:'Space Grotesk';font-size:clamp(34px,3.6vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.05;max-width:720px}
+  .sec-head p{color:var(--ink-mute);max-width:380px;font-size:16px;line-height:1.6}
+
+  /* CAPABILITIES */
+  .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cap{padding:30px;background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+  .cap:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .cap::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .cap:hover::before{transform:scaleX(1)}
+  .cap-num{font-family:'Space Grotesk';font-size:13px;color:var(--ink-dim);font-weight:600;margin-bottom:30px;letter-spacing:.1em}
+  .cap-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,106,0,.1);color:var(--accent);display:grid;place-items:center;margin-bottom:22px}
+  .cap h3{font-family:'Space Grotesk';font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+  .cap p{font-size:14px;color:var(--ink-mute);line-height:1.55}
+
+  /* PRODUCTS */
+  #products{background:var(--bg-2)}
+  .products-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,300px);gap:18px}
+  .prod{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .3s}
+  .prod:hover{transform:translateY(-4px)}
+  .prod-1{grid-row:1/3}
+  .prod-img{position:absolute;inset:0;background-position:center;background-size:cover;transition:transform .6s ease}
+  .prod:hover .prod-img{transform:scale(1.06)}
+  .prod-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.1) 30%,rgba(11,13,16,.95) 100%)}
+  .prod-content{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:2}
+  .prod-cat{font-size:11px;color:var(--accent-2);letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .prod h3{font-family:'Space Grotesk';font-size:22px;line-height:1.2;font-weight:600;margin-bottom:8px}
+  .prod-1 h3{font-size:30px}
+  .prod p{font-size:13px;color:var(--ink-mute);max-width:340px}
+  .prod-arrow{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:50%;background:rgba(11,13,16,.6);backdrop-filter:blur(10px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);transition:background .3s,transform .3s}
+  .prod:hover .prod-arrow{background:var(--accent);color:#0b0d10;transform:rotate(-45deg)}
+
+  /* QUOTER */
+  .quoter-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+  .quoter-info h2{margin-bottom:22px}
+  .quoter-info p{color:var(--ink-mute);font-size:17px;line-height:1.6;margin-bottom:30px;max-width:480px}
+  .quoter-features{display:flex;flex-direction:column;gap:18px;margin-bottom:36px}
+  .qf{display:flex;gap:14px;align-items:flex-start}
+  .qf .check{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0b0d10;display:grid;place-items:center;margin-top:2px}
+  .qf b{font-weight:600;font-size:15px;display:block;margin-bottom:3px}
+  .qf span{font-size:13.5px;color:var(--ink-mute)}
+
+  .quoter-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px;position:relative;overflow:hidden}
+  .quoter-card::before{content:"";position:absolute;top:-100px;right:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,106,0,.18),transparent 70%);pointer-events:none}
+  .qc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .qc-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-dim);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .qc-progress{width:120px;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+  .qc-progress span{display:block;width:60%;height:100%;background:var(--accent)}
+  .qc-title{font-family:'Space Grotesk';font-size:22px;font-weight:600;margin-bottom:24px;letter-spacing:-.01em}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-weight:600}
+  .field select,.field input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+  .field select:focus,.field input:focus{border-color:var(--accent)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qc-summary{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .qc-summary .lbl{color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+  .qc-summary .val{font-family:'Space Grotesk';font-size:22px;color:var(--accent);font-weight:600}
+  .qc-cta{width:100%;justify-content:center}
+
+  /* WHY */
+  #why{background:var(--bg-2)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .why-img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+  .why-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+  .why-stats{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(11,13,16,.8);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+  .why-stats b{display:block;font-family:'Space Grotesk';font-size:24px;color:var(--accent-2);font-weight:700;letter-spacing:-.02em}
+  .why-stats span{font-size:10.5px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;display:block}
+  .why-list{display:flex;flex-direction:column;gap:8px;margin-top:30px}
+  .why-item{padding:22px 0;border-top:1px solid var(--line);display:flex;gap:24px;align-items:flex-start}
+  .why-item:first-of-type{border-top:0;padding-top:0}
+  .why-item-num{font-family:'Space Grotesk';font-size:14px;color:var(--accent);font-weight:600;flex-shrink:0;width:40px}
+  .why-item h4{font-family:'Space Grotesk';font-size:18px;font-weight:600;margin-bottom:6px}
+  .why-item p{font-size:14px;color:var(--ink-mute);line-height:1.55}
+
+  /* PROCESS */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .step{padding:36px 28px;border-right:1px solid var(--line);background:var(--surface);position:relative;transition:background .3s}
+  .step:last-child{border-right:0}
+  .step:hover{background:#1c2129}
+  .step-num{font-family:'Space Grotesk';font-size:48px;font-weight:700;color:var(--accent);letter-spacing:-.04em;line-height:1;margin-bottom:24px}
+  .step h4{font-family:'Space Grotesk';font-size:17px;font-weight:600;margin-bottom:8px}
+  .step p{font-size:13.5px;color:var(--ink-mute);line-height:1.55}
+
+  /* CTA */
+  #cta{background:var(--accent);color:#0b0d10;border:0}
+  #cta .container{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center}
+  #cta h2{color:#0b0d10}
+  #cta h2 strong{display:block;font-style:italic;font-weight:600}
+  #cta p{color:rgba(11,13,16,.75);font-size:17px;line-height:1.6;margin-top:18px;max-width:520px}
+  #cta .btn-primary{background:#0b0d10;color:var(--accent)}
+  #cta .btn-primary:hover{background:#000}
+  .cta-actions{display:flex;flex-direction:column;gap:14px}
+  .cta-block{background:rgba(11,13,16,.08);border:1.5px solid #0b0d10;border-radius:16px;padding:22px}
+  .cta-block .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;opacity:.7;margin-bottom:6px}
+  .cta-block .val{font-family:'Space Grotesk';font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px}
+
+  /* FOOTER */
+  footer{padding:80px 0 30px;background:#06080a}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:60px}
+  .foot-grid h5{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin-bottom:20px;font-weight:600}
+  .foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-grid a{color:var(--ink-mute);font-size:14px;transition:color .2s}
+  .foot-grid a:hover{color:var(--accent-2)}
+  .foot-about p{color:var(--ink-mute);font-size:14px;line-height:1.6;margin-top:18px;max-width:340px}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-dim);flex-wrap:wrap;gap:14px}
+  .foot-bottom a:hover{color:var(--accent-2)}
+  .socials{display:flex;gap:10px}
+  .socials a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:all .2s}
+  .socials a:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* RESPONSIVE */
+  @media(max-width:980px){
+    .hero-grid,.quoter-wrap,.why-grid{grid-template-columns:1fr;gap:50px}
+    .caps,.products-grid{grid-template-columns:repeat(2,1fr)}
+    .products-grid{grid-template-rows:auto}
+    .prod-1{grid-row:auto}
+    .process{grid-template-columns:repeat(2,1fr)}
+    .step{border-right:0;border-bottom:1px solid var(--line)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    nav.menu{display:none}
+    #cta .container{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .caps,.products-grid{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .top-meta span:not(:first-child){display:none}
+    .hero{padding:40px 0 60px}
+    section{padding:70px 0}
+    .why-stats{grid-template-columns:1fr;gap:10px}
+  }
+
+  [data-en]{display:none}
+  body.en [data-es]{display:none}
+  body.en [data-en]{display:initial}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container row">
+    <div class="top-meta">
+      <span><span class="dot"></span><span data-es>Operación industrial activa · Bogotá, Colombia</span><span data-en>Manufacturing online · Bogotá, Colombia</span></span>
+      <span>📞 +57 301 266 0120</span>
+      <span>✉ contacto@inducolparts.co</span>
+    </div>
+    <div class="top-meta">
+      <span data-es>Cotización en línea 24/7</span><span data-en>Online quotes 24/7</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">IP</div>
+      <div>Inducolparts<small>PMC SAS · Since 1998</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#" class="active" data-es>Inicio</a><a href="#" class="active" data-en>Home</a>
+      <a href="#products" data-es>Productos</a><a href="#products" data-en>Products</a>
+      <a href="#why" data-es>Capacidades</a><a href="#why" data-en>Capabilities</a>
+      <a href="#quoter" data-es>Cotizador</a><a href="#quoter" data-en>Quote tool</a>
+      <a href="#" data-es>Nosotros</a><a href="#" data-en>About</a>
+      <a href="#" data-es>Contacto</a><a href="#" data-en>Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" id="lang">
+        <button class="on" data-lang="es">ES</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#quoter" class="btn btn-primary">
+        <span data-es>Cotizar</span><span data-en>Get a quote</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="border-bottom:1px solid var(--line);padding-top:60px">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>
+        <span data-es>Manufactura industrial · Mercado de exportación</span>
+        <span data-en>Industrial manufacturing · Export market</span>
+      </div>
+      <h1>
+        <span data-es>Piezas industriales <em>de clase mundial,</em> hechas en Colombia.</span>
+        <span data-en>World-class industrial parts, <em>engineered in Colombia.</em></span>
+      </h1>
+      <p class="lede">
+        <span data-es>Más de 25 años fabricando componentes metálicos y piezas técnicas para la industria. Operación certificada, capacidad exportadora y respuesta en menos de 48 horas para compradores B2B internacionales.</span>
+        <span data-en>25+ years manufacturing metal components and technical parts for industry. Certified operation, export capacity, and 48-hour response for international B2B buyers.</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#quoter" class="btn btn-primary">
+          <span data-es>Solicita una cotización</span><span data-en>Request a quote</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="#products" class="btn btn-ghost">
+          <span data-es>Ver catálogo</span><span data-en>View catalog</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div><b>25+</b><span data-es>años de operación</span><span data-en>years operating</span></div>
+        <div><b>1.200+</b><span data-es>referencias activas</span><span data-en>active SKUs</span></div>
+        <div><b>12</b><span data-es>países atendidos</span><span data-en>countries served</span></div>
+        <div><b>48h</b><span data-es>respuesta promedio</span><span data-en>avg. response</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=80" class="hero-img" alt="Industrial manufacturing">
+      <div class="hero-overlay"></div>
+      <div class="floating-quote">
+        <span class="pulse"></span>
+        <span data-es>Cotizando en vivo</span><span data-en>Live quoting</span>
+      </div>
+      <div class="badge-card">
+        <div>
+          <div class="lbl" data-es>Certificación</div><div class="lbl" data-en>Certification</div>
+          <div class="val">ISO 9001:2015</div>
+        </div>
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-row">
+    <span data-es>Mecanizado CNC</span><span data-en>CNC machining</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Recubrimientos industriales</span><span data-en>Industrial coatings</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Piezas a medida</span><span data-en>Custom parts</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>OEM</span><span data-en>OEM</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Ingeniería de detalle</span><span data-en>Detailed engineering</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Exportación LATAM & US</span><span data-en>LATAM & US export</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Mecanizado CNC</span><span data-en>CNC machining</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Recubrimientos industriales</span><span data-en>Industrial coatings</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>Piezas a medida</span><span data-en>Custom parts</span>
+    <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+    <span data-es>OEM</span><span data-en>OEM</span>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<section id="caps">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow"><span data-es>Capacidades</span><span data-en>Capabilities</span></div>
+        <h2><span data-es>Procesos productivos integrados bajo un solo techo.</span><span data-en>Integrated manufacturing processes under one roof.</span></h2>
+      </div>
+      <p data-es>Diseñamos, mecanizamos, recubrimos y entregamos. Todo el ciclo productivo dentro de la planta para asegurar tiempos, calidad y trazabilidad.</p>
+      <p data-en>We design, machine, coat, and ship. The full production cycle in-house to guarantee lead times, quality, and traceability.</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="cap-num">01</div>
+        <div class="cap-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3 data-es>Mecanizado CNC de precisión</h3><h3 data-en>Precision CNC machining</h3>
+        <p data-es>Tornos y centros de mecanizado para piezas en acero, aluminio, latón y polímeros técnicos.</p>
+        <p data-en>Lathes and machining centers for parts in steel, aluminum, brass and technical polymers.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-num">02</div>
+        <div class="cap-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3 data-es>Recubrimiento y pintura industrial</h3><h3 data-en>Industrial coating & painting</h3>
+        <p data-es>Cabinas controladas, pintura electrostática y curados al horno para acabados exportables.</p>
+        <p data-en>Controlled booths, electrostatic painting and oven curing for export-grade finishes.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-num">03</div>
+        <div class="cap-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3 data-es>Ingeniería para exportación</h3><h3 data-en>Export engineering</h3>
+        <p data-es>Acompañamiento en planos, certificados, ITP y documentación aduanera para mercados internacionales.</p>
+        <p data-en>Drawings, certificates, ITPs and customs documentation for international markets.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-num">04</div>
+        <div class="cap-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h3 data-es>Producción a medida (OEM)</h3><h3 data-en>Custom production (OEM)</h3>
+        <p data-es>Lotes pequeños y grandes corridas. Trabajamos contra plano del cliente o desarrollamos desde cero.</p>
+        <p data-en>Small batches and large runs. We work from your blueprint or develop from scratch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow"><span data-es>Catálogo</span><span data-en>Catalog</span></div>
+        <h2><span data-es>Líneas de producto listas para exportar.</span><span data-en>Product lines ready to export.</span></h2>
+      </div>
+      <p data-es>Más de 1.200 referencias en stock y bajo pedido. Filtra por industria, material o aplicación.</p>
+      <p data-en>1,200+ active SKUs in stock and made-to-order. Filter by industry, material or application.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod prod-1">
+        <div class="prod-img" style="background-image:url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1100&q=80')"></div>
+        <div class="prod-grad"></div>
+        <div class="prod-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="prod-content">
+          <div class="prod-cat" data-es>Línea automotriz</div><div class="prod-cat" data-en>Automotive line</div>
+          <h3 data-es>Componentes mecánicos OEM</h3><h3 data-en>OEM mechanical components</h3>
+          <p data-es>Piezas de precisión para ensambladoras y autopartistas con trazabilidad por lote.</p>
+          <p data-en>Precision parts for OEMs and tier-suppliers with lot-level traceability.</p>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-img" style="background-image:url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="prod-grad"></div>
+        <div class="prod-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="prod-content">
+          <div class="prod-cat" data-es>Industrial</div><div class="prod-cat" data-en>Industrial</div>
+          <h3 data-es>Tornillería técnica</h3><h3 data-en>Technical fasteners</h3>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-img" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="prod-grad"></div>
+        <div class="prod-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="prod-content">
+          <div class="prod-cat" data-es>Energía</div><div class="prod-cat" data-en>Energy</div>
+          <h3 data-es>Piezas para sector petrolero</h3><h3 data-en>Oil & gas parts</h3>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-img" style="background-image:url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="prod-grad"></div>
+        <div class="prod-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="prod-content">
+          <div class="prod-cat" data-es>Construcción</div><div class="prod-cat" data-en>Construction</div>
+          <h3 data-es>Anclajes y soportes</h3><h3 data-en>Anchors & supports</h3>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="prod-img" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80')"></div>
+        <div class="prod-grad"></div>
+        <div class="prod-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="prod-content">
+          <div class="prod-cat" data-es>Especiales</div><div class="prod-cat" data-en>Special</div>
+          <h3 data-es>Diseños a medida</h3><h3 data-en>Custom designs</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTER -->
+<section id="quoter">
+  <div class="container quoter-wrap">
+    <div class="quoter-info">
+      <div class="sec-eyebrow"><span data-es>Cotizador en línea</span><span data-en>Online quote tool</span></div>
+      <h2><span data-es>Tu cotización lista en menos de 60 segundos.</span><span data-en>Your quote ready in under 60 seconds.</span></h2>
+      <p data-es>Configura tu requerimiento por pasos: tipo de pieza, referencia, cantidades y datos de contacto. Recibe respuesta del equipo comercial en menos de 48 horas hábiles.</p>
+      <p data-en>Build your request step by step: part type, reference, quantity and contact details. Get a response from our sales team within 48 business hours.</p>
+      <div class="quoter-features">
+        <div class="qf">
+          <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <b data-es>Catálogo enlazado al cotizador</b><b data-en>Quoter linked to catalog</b>
+            <span data-es>Cada referencia del catálogo puede agregarse al cotizador con un clic.</span>
+            <span data-en>Add any SKU from the catalog to your quote with one click.</span>
+          </div>
+        </div>
+        <div class="qf">
+          <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <b data-es>Bilingüe ES / EN</b><b data-en>Bilingual ES / EN</b>
+            <span data-es>Pensado para compradores internacionales con tracking por país.</span>
+            <span data-en>Built for international buyers with per-country tracking.</span>
+          </div>
+        </div>
+        <div class="qf">
+          <div class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <b data-es>Notificación inmediata al equipo comercial</b><b data-en>Instant notification to sales</b>
+            <span data-es>Cada cotización llega al correo y a un panel administrable.</span>
+            <span data-en>Every request lands in inbox and an admin dashboard.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quoter-card">
+      <div class="qc-head">
+        <div class="qc-step"><span data-es>Paso 2 de 3</span><span data-en>Step 2 of 3</span></div>
+        <div class="qc-progress"><span></span></div>
+      </div>
+      <div class="qc-title"><span data-es>Configura tu pieza</span><span data-en>Configure your part</span></div>
+
+      <div class="field">
+        <label><span data-es>Tipo de pieza</span><span data-en>Part type</span></label>
+        <select id="ptype">
+          <option data-es>Componente mecánico OEM</option><option data-en>OEM mechanical component</option>
+          <option data-es>Tornillería técnica</option><option data-en>Technical fastener</option>
+          <option data-es>Anclaje / soporte</option><option data-en>Anchor / support</option>
+          <option data-es>Diseño a medida</option><option data-en>Custom design</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label><span data-es>Material</span><span data-en>Material</span></label>
+          <select>
+            <option>Acero inox 304</option><option>Aluminio 6061</option><option>Latón</option><option>Polímero técnico</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span data-es>Cantidad</span><span data-en>Quantity</span></label>
+          <input type="number" value="500" min="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span data-es>Mercado destino</span><span data-en>Destination market</span></label>
+        <select>
+          <option>🇨🇴 Colombia</option><option>🇺🇸 United States</option><option>🇲🇽 México</option><option>🇨🇱 Chile</option><option>🇵🇪 Perú</option><option>🇪🇨 Ecuador</option>
+        </select>
+      </div>
+
+      <div class="qc-summary">
+        <div>
+          <div class="lbl" data-es>Estimado preliminar</div><div class="lbl" data-en>Preliminary estimate</div>
+          <div style="margin-top:4px;font-size:11px;color:var(--ink-dim)" data-es>Cotización oficial en 48 h</div>
+          <div style="margin-top:4px;font-size:11px;color:var(--ink-dim)" data-en>Official quote within 48 h</div>
+        </div>
+        <div class="val">USD 2,840 <span style="font-size:11px;color:var(--ink-mute);font-family:Inter">~</span></div>
+      </div>
+
+      <button class="btn btn-primary qc-cta">
+        <span data-es>Continuar al paso 3</span><span data-en>Continue to step 3</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container why-grid">
+    <div class="why-img">
+      <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1100&q=80" alt="Manufacturing floor">
+      <div class="why-stats">
+        <div><b>99.4%</b><span data-es>Cumplimiento</span><span data-en>On-time</span></div>
+        <div><b>0.4%</b><span data-es>Rechazo</span><span data-en>Reject rate</span></div>
+        <div><b>4.9★</b><span data-es>Clientes B2B</span><span data-en>B2B clients</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-eyebrow"><span data-es>Por qué Inducolparts</span><span data-en>Why Inducolparts</span></div>
+      <h2><span data-es>Un proveedor industrial pensado para el mercado internacional.</span><span data-en>An industrial supplier built for the international market.</span></h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-item-num">01.</div>
+          <div>
+            <h4 data-es>Operación industrial sólida</h4><h4 data-en>Solid industrial operation</h4>
+            <p data-es>Planta propia con más de 25 años de trayectoria, equipo técnico certificado y procesos documentados bajo ISO 9001:2015.</p>
+            <p data-en>In-house plant with 25+ years of operation, certified technical team and processes documented under ISO 9001:2015.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-num">02.</div>
+          <div>
+            <h4 data-es>Capacidad real de exportación</h4><h4 data-en>Real export capacity</h4>
+            <p data-es>Documentación, empaque, etiquetado y logística adaptados a normativas internacionales para envíos a LATAM y Estados Unidos.</p>
+            <p data-en>Documentation, packaging, labeling and logistics aligned with international standards for LATAM and US shipments.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-num">03.</div>
+          <div>
+            <h4 data-es>Atención comercial bilingüe</h4><h4 data-en>Bilingual sales attention</h4>
+            <p data-es>Equipo comercial en español e inglés, con respuesta promedio de 48 horas y un ejecutivo de cuenta dedicado.</p>
+            <p data-en>Sales team in Spanish and English, 48-hour average response and a dedicated account executive.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-num">04.</div>
+          <div>
+            <h4 data-es>Precio competitivo desde la planta</h4><h4 data-en>Competitive price ex-works</h4>
+            <p data-es>Sin intermediarios. Cotizamos directamente desde fábrica con costos optimizados para volumen exportador.</p>
+            <p data-en>No middlemen. We quote directly from factory with costs optimized for export volume.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow"><span data-es>Cómo trabajamos</span><span data-en>How we work</span></div>
+        <h2><span data-es>De la cotización al despacho en cuatro pasos.</span><span data-en>From quote to shipment in four steps.</span></h2>
+      </div>
+    </div>
+    <div class="process">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4 data-es>Cotización</h4><h4 data-en>Quote</h4>
+        <p data-es>Llena el cotizador en línea o envía tu plano. Recibes una propuesta en menos de 48 h.</p>
+        <p data-en>Use the online quoter or send your blueprint. Get a proposal in under 48 h.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4 data-es>Validación técnica</h4><h4 data-en>Technical validation</h4>
+        <p data-es>Nuestros ingenieros revisan tolerancias, materiales y tiempos antes de aprobar producción.</p>
+        <p data-en>Our engineers review tolerances, materials and lead times before greenlighting production.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4 data-es>Producción</h4><h4 data-en>Production</h4>
+        <p data-es>Mecanizado, recubrimiento y control de calidad por lote con trazabilidad completa.</p>
+        <p data-en>Machining, coating and lot-level QC with full traceability.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4 data-es>Despacho</h4><h4 data-en>Shipment</h4>
+        <p data-es>Empaque, documentación y logística internacional. Te enviamos tracking en tiempo real.</p>
+        <p data-en>Packaging, documentation and international logistics. You get real-time tracking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div>
+      <h2 data-es>¿Listo para cotizar tu próxima orden? <strong>Empecemos hoy.</strong></h2>
+      <h2 data-en>Ready to quote your next order? <strong>Let's start today.</strong></h2>
+      <p data-es>Cotiza en línea, descarga nuestro catálogo o agenda una llamada con un ejecutivo. Respondemos en español o en inglés.</p>
+      <p data-en>Quote online, download our catalog or schedule a call with an executive. We answer in Spanish or English.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#quoter" class="btn btn-primary">
+        <span data-es>Cotizar ahora</span><span data-en>Quote now</span>
+        <span class="arrow">→</span>
+      </a>
+      <div class="cta-block">
+        <div class="lbl" data-es>O escríbenos</div><div class="lbl" data-en>Or write to us</div>
+        <div class="val">📧 ventas@inducolparts.co</div>
+      </div>
+      <div class="cta-block">
+        <div class="lbl" data-es>WhatsApp comercial</div><div class="lbl" data-en>Sales WhatsApp</div>
+        <div class="val">📱 +57 301 266 0120</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="logo">
+          <div class="logo-mark">IP</div>
+          <div>Inducolparts<small>PMC SAS · Since 1998</small></div>
+        </div>
+        <p data-es>Fabricante colombiano de piezas industriales y componentes técnicos para mercados nacionales e internacionales.</p>
+        <p data-en>Colombian manufacturer of industrial parts and technical components for domestic and international markets.</p>
+      </div>
+      <div>
+        <h5><span data-es>Empresa</span><span data-en>Company</span></h5>
+        <ul>
+          <li><a data-es>Nosotros</a><a data-en>About</a></li>
+          <li><a data-es>Capacidades</a><a data-en>Capabilities</a></li>
+          <li><a data-es>Certificaciones</a><a data-en>Certifications</a></li>
+          <li><a data-es>Sostenibilidad</a><a data-en>Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5><span data-es>Productos</span><span data-en>Products</span></h5>
+        <ul>
+          <li><a data-es>Componentes OEM</a><a data-en>OEM components</a></li>
+          <li><a data-es>Tornillería técnica</a><a data-en>Technical fasteners</a></li>
+          <li><a data-es>Sector petrolero</a><a data-en>Oil & gas</a></li>
+          <li><a data-es>Diseños a medida</a><a data-en>Custom designs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5><span data-es>Contacto</span><span data-en>Contact</span></h5>
+        <ul>
+          <li>Bogotá, Colombia</li>
+          <li>+57 301 266 0120</li>
+          <li>contacto@inducolparts.co</li>
+          <li>Lun – Vie · 8:30 – 17:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Inducolparts PMC SAS · <span data-es>Todos los derechos reservados</span><span data-en>All rights reserved</span></div>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4 7.94 7.94 0 0 0 5.18 15.9L4 20l4.18-1.1a7.93 7.93 0 0 0 3.85.98h.02a7.94 7.94 0 0 0 7.93-7.94 7.88 7.88 0 0 0-2.38-5.62z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const langButtons = document.querySelectorAll('#lang button');
+  langButtons.forEach(b => b.addEventListener('click', () => {
+    langButtons.forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.body.classList.toggle('en', b.dataset.lang === 'en');
+    document.documentElement.lang = b.dataset.lang;
+  }));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
